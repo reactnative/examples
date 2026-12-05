@@ -8,6 +8,9 @@ Complete, tested Expo projects behind the code-backed articles on [www.reactnati
 | [`flashlist-feed`](flashlist-feed) | [Render a long list with FlashList](https://www.reactnative.com/render-a-long-list-with-flashlist) |
 | [`router-tabs`](router-tabs) | [Build tabs and a detail screen with Expo Router](https://www.reactnative.com/build-tabs-and-a-detail-screen-with-expo-router) |
 | [`bottom-sheet`](bottom-sheet) | [Add a bottom sheet with snap points](https://www.reactnative.com/add-a-bottom-sheet-with-snap-points) |
+| [`animated-toggle`](animated-toggle) | [Animate a toggle with Reanimated CSS transitions](https://www.reactnative.com/animate-a-toggle-with-reanimated-css-transitions) |
+| [`drag-card`](drag-card) | [Drag a card with Gesture Handler](https://www.reactnative.com/drag-a-card-with-gesture-handler) |
+| [`sectioned-contacts`](sectioned-contacts) | [Group a list into sections with Legend List](https://www.reactnative.com/group-a-list-into-sections-with-legend-list), [Check an Expo app on iOS and Android with agent-device and mobile-agent](https://www.reactnative.com/check-an-expo-app-with-agent-device-and-mobile-agent) |
 
 ## Run an example
 
