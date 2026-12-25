@@ -14,20 +14,28 @@ test('the sheet content and the position label render', async () => {
 
   expect(screen.getByText('Bottom sheet')).toBeOnTheScreen();
   expect(screen.getByText("This text is the sheet's content.")).toBeOnTheScreen();
-  expect(screen.getByText('Position: 25%')).toBeOnTheScreen();
+  expect(screen.getByText('Position: closed')).toBeOnTheScreen();
 });
 
-test('pressing the button snaps the sheet to index 1', async () => {
-  // The mock's sheet is a class. The spy records the calls to its
-  // snapToIndex method and still runs it.
+test('the buttons call snapToIndex and close', async () => {
+  // The mock's sheet is a class. The spies record the calls to its methods
+  // and still run them.
   const { default: MockBottomSheet } = jest.requireMock('@gorhom/bottom-sheet');
   const snapToIndex = jest.spyOn(MockBottomSheet.prototype, 'snapToIndex');
+  const close = jest.spyOn(MockBottomSheet.prototype, 'close');
   const user = userEvent.setup();
   await render(<Sheet />);
 
-  await user.press(screen.getByRole('button', { name: 'Expand to 50%' }));
+  await user.press(screen.getByRole('button', { name: 'Open at 25%' }));
+  expect(snapToIndex.mock.calls).toEqual([[0]]);
 
-  expect(snapToIndex).toHaveBeenCalledTimes(1);
-  expect(snapToIndex).toHaveBeenCalledWith(1);
+  await user.press(screen.getByRole('button', { name: 'Open at 50%' }));
+  expect(snapToIndex.mock.calls).toEqual([[0], [1]]);
+  expect(close).not.toHaveBeenCalled();
+
+  await user.press(screen.getByRole('button', { name: 'Close' }));
+  expect(close).toHaveBeenCalledTimes(1);
+
   snapToIndex.mockRestore();
+  close.mockRestore();
 });
